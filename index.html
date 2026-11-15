@@ -1,35 +1,39 @@
 <!DOCTYPE html>
-<html>
+
+<html lang="en"> <!--added for accessibility-->
   <head>
     <link rel="stylesheet" href="style.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--https://www.w3coder.in/course/html/html-responsive-web-design allows for mobile-->
+    <title>TMDB API</title> <!--added for accessibility-->
+  
   </head>
 
   <body>
 
     <div id="grid">
     <!--site title and bio -->
-      <div id="static">
+      <header id="static"> <!--changed to header for accessibility-->
         <h1 id="contrast">tmbd.com</h1>
         <p id="contrast">Search for your favorite movies, see what's trending, and add films to your watchlist with tmdb.com</p>
 
       <!--search-->
       <section>
         <div id="search"> 
-          <form> <!--use 'form' so clicking the enter button counts as a submission-->
-            <input type="text" id="searchInput" placeholder="Search for a movie or TV show">
+           <!--use 'form' so clicking the enter button counts as a submission-->
+           <label for="searchInput">Search TMDB:</label> <!--added for accessibility-->
+           <input type="text" id="searchInput">
             <button id="searchButton" type="submit">Search</button>
-          </form>
+          
         </div>
 
       </section>  
-    </div>
+      </header> 
 
 
 
       <!--results-->
       <section id="searchresults"> <!--use js to show when search is compelted-->
-        <h3>Search Results</h3>
+        <h2>Search Results</h2> <!--changed to h2 for accessibility-->
 
         <div id="hide"> <!--page number -->
           <label for="pageNumber">Page:</label>
@@ -44,7 +48,7 @@
 
       <!--popular movies-->
       <section id="popularmovies">
-          <h3>Popular Movies</h3>
+          <h2>Popular Movies</h2>
           <div id="popular">
 
           </div>
@@ -52,7 +56,7 @@
 
       <!-- movie details-->
       <section id="details">
-        <h3>Details</h3>
+        <h2>Details</h2>
         <div id="detail">
 
         </div>
