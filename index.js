@@ -1,4 +1,3 @@
-
 $(document).ready(function () {
 
     // TMDB API settings
@@ -195,12 +194,25 @@ $(document).ready(function () {
         });
     });
 
-    $("#backButton").on("click", function () {
-        $("#details").hide();
-    });
+   // $("#backButton").on("click", function () { Removed to make layout neater, moving away from hidden details-
+      //  $("#details").hide();
+//    });
 
     // Initial page load
     $("#tmdbToken").val(TOKEN);
     loadPopular();
 
+//added to toggle between popular movies and search results
+    $("#res").on("click", function () { 
+        $("#popularmovies").hide(); 
+        $("#pageNumber").show();
+        $("#searchresults").show();
+    }); 
+
+    $("#collection").on("click", function () { 
+        $("#popularmovies").show(); 
+        $("#searchresults").hide(); 
+        $("#pageNumber").hide();
+    }); 
+    
 });
