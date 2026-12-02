@@ -154,7 +154,8 @@ $(document).ready(function () {
     $("#popular, #toprated, #results").on("click", ".detailsButton", function () {
         let id = $(this).data("id");
 
-        $("#details").show();
+        $("#pagination").show(); //hidden pagination before search, show after click so page doesn't  break
+        $("#details").show(); 
         $("#detail").html("<p>Loading details...</p>");
 
         api("/movie/" + id, {
@@ -205,14 +206,13 @@ $(document).ready(function () {
 //added to toggle between popular movies and search results
     $("#res").on("click", function () { 
         $("#popularmovies").hide(); 
-        $("#pageNumber").show();
         $("#searchresults").show();
+
     }); 
 
     $("#collection").on("click", function () { 
         $("#popularmovies").show(); 
         $("#searchresults").hide(); 
-        $("#pageNumber").hide();
     }); 
     
 });
