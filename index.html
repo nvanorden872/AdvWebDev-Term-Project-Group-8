@@ -16,8 +16,7 @@
         <h1 id="contrast">TMDB Movie Search</h1>
 
         <p id="contrast">
-            Search for your favorite movies, see what's trending,
-            and add films to your watchlist.
+            Search for your favorite movies, see what's trending, and add films to your watchlist.
         </p>
 
         <!-- Search -->
@@ -34,18 +33,20 @@
             <button id="res" type="button">Search Results</button>
             <button id="collection" type="button">Popular Movies</button>
         </div>
-    </header>
             </section>
+    </header>
+
 
     <!-- Search Results -->
-    <section id="searchresults" hidden>
+    <section id="searchresults">
         <h2>Search Results</h2>
 
-            <span>Page:</span>
-            <span id="pageNumber"></span>
-            <button id="prevPage" type="button">Previous</button>
-            <button id="nextPage" type="button">Next</button>
-
+            <div id="pagination"> 
+                <span>Page:</span>
+                <span id="pageNumber"></span>
+                <button id="prevPage" type="button">Previous</button>
+                <button id="nextPage" type="button">Next</button>
+            </div>
         <div id="results"></div>
     </section>
 
