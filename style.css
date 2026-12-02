@@ -37,6 +37,7 @@ img {
 
 #searchresults {
   grid-column: 1 / 3;
+  display: none;
 }
 
 #results {
@@ -65,103 +66,16 @@ img {
   gap: 10px;
 }
 
-.nocover { /* to be added to no cover error handling */
+.no-poster { /* to be added to no cover error handling */
   background: white;
   border: 1px solid grey;
   font-size: 10px;
   justify-content: center;
   text-align: center;
   display: flex;
-  width: 25px;
-  height: auto;
+  max-width: 50%;
+  height: 30%;
   padding: 16px;
     
-}body {
-  font-family: Arial;
-  background-color: #032541;
 }
 
-#contrast {
-  color: white;
-}
-  
-#hide { 
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-section {
-  background: white;
-  width: 200%;
-  height: auto;
-  margin: 10px;
-}
-
-#grid { /*https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts*/
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-  /*grid-auto-rows: 100px;*/
-
-}
-
-#static {
-  grid-column-start: 1;
-  grid-column-end: 3;
-  grid-row-start: 1;
-  grid-row-end: 2;
-}
-
-
-#searchresults {
-  grid-column-start: 1;
-  grid-column-end: 5;
-  grid-row-start: 3;
-  grid-row-end: 5;
-}
-
-#results {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-}
-
-#popularmovies {
-  grid-column-start: 1;
-  grid-column-end: 3;
-  grid-row-start: 6;
-  grid-row-end: 8;
-
-}
-
-#popular {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-}
-
-#details {
-  grid-column-start: 4;
-  grid-column-end: 5;
-  grid-row-start: 6;
-  grid-row-end: 8;
-}
-
-#detail {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-}
-
-#pageNumber {
-
-}
-
-#searchButton {
-
-}
-
-#searchInput {
-
-}
-
-#search {
-
-}
