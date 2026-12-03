@@ -79,3 +79,13 @@ img {
     
 }
 
+#watchlist {
+  grid-column: 1 / 3;
+}
+
+#watch {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  display: none;
+} 
