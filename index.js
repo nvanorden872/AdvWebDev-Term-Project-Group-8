@@ -203,16 +203,23 @@ $(document).ready(function () {
     $("#tmdbToken").val(TOKEN);
     loadPopular();
 
-//added to toggle between popular movies and search results
+//added to toggle between popular movies, watchlist, and search results
     $("#res").on("click", function () { 
         $("#popularmovies").hide(); 
         $("#searchresults").show();
-
+        $("#watchlist").hide()
     }); 
 
     $("#collection").on("click", function () { 
         $("#popularmovies").show(); 
-        $("#searchresults").hide(); 
+        $("#searchresults").hide();
+        $("#watchlist").hide() 
     }); 
+
+    $("#wl").on("click", function () { 
+        $("#popularmovies").hide(); 
+        $("#searchresults").hide();
+        $("#watchlist").show() 
+    });     
     
 });
