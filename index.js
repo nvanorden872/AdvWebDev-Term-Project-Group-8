@@ -77,7 +77,9 @@ $(document).ready(function () {
         }
 
         page = p;
-
+        
+        $("#prevPage").prop( "disabled", false );
+        $("#nextPage").prop( "disabled", false ); //code found here: https://learn.jquery.com/using-jquery-core/faq/how-do-i-disable-enable-a-form-element/
         $("#searchresults").show();
         $("#searchStatus").text("Loading results...");
         $("#results").empty();
