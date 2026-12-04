@@ -15,8 +15,8 @@
     <header id="static">
         <h1 id="contrast">TMDB Movie Search</h1>
 
-        <p class="contrast">
-            Discover popular films, search the TMDB catalog, and keep a personal watchlist.
+        <p id="contrast">
+            Search for your favorite movies, see what's trending, and add films to your watchlist.
         </p>
 
         <!-- Search -->
@@ -27,22 +27,20 @@
                 <button id="searchButton" type="submit">Search</button>
             </form>
             <p id="searchStatus" role="status" aria-live="polite"></p>
+
+            <div id="viewToggle"> 
+                <button id="res" type="button">Search Results</button>
+                <button id="collection" type="button">Popular Movies</button>
+                <button id="wl" type="button">Watchlist</button>
+            </div>
         </section>
     </header>
 
-    <nav id="viewToggle" aria-label="Movie views">
-        <button id="res" type="button" aria-controls="searchresults">Search Results</button>
-        <button id="collection" class="active" type="button" aria-controls="popularmovies">Popular Movies</button>
-        <button id="wl" type="button" aria-controls="watchlist">
-            Watchlist <span id="watchlistCount" class="count-badge">0</span>
-        </button>
-    </nav>
-
     <!-- Search Results -->
-    <section id="searchresults" hidden>
+    <section id="searchresults">
         <h2>Search Results</h2>
 
-        <div id="pagination">
+        <div id="pagination"> 
             <span>Page:</span> <!--NEED TO MAKE THIS DEACTIVATED BEFORE SEARCH, DONT FORGET AD-->
             <span id="pageNumber"></span>
             <button id="prevPage" type="button">Previous</button>
@@ -59,10 +57,7 @@
 
     <!-- Watchlist -->
     <section id="watchlist" hidden>
-        <div class="section-heading">
-            <h2>Watchlist</h2>
-            <button id="clearWatchlist" type="button" hidden>Clear watchlist</button>
-        </div>
+        <h2>Watchlist</h2>
         <div id="watch"></div>
     </section>
 
@@ -76,40 +71,19 @@
     <!-- Loading and error status -->
     <p id="status" role="status" aria-live="polite"></p>
 
-        <!--replaced to add remove button-->
+        <!--mustache watchlist-->
 
     <script id="watchlist-template" type="text/template">
-    {{#movies}}
-    <div class="movie-card" data-key="{{id}}">
+        {{#movies}}
+        <div class="movie-card" data-key="{{id}}">
 
-        {{#poster}}
-        <img src="{{poster}}" alt="Poster for {{title}}">
-        {{/poster}}
-
-        <h3>{{title}}</h3>
-        <p>Release: {{release}}</p>
-
-        <button class="detailsButton" data-id="{{id}}" type="button">
-            Details
-        </button>
-
-        <button class="removeButton" data-id="{{id}}" type="button">
-            Remove
-        </button>
-
-    </div>
-    {{/movies}}
-
-    {{^movies}}
-    <p>Your watchlist is empty.</p>
-    {{/movies}}
-</script>
-
-<footer>
-    <p>Movie data provided by TMDB.</p>
-    <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
-</footer>
-
+            <img src="{{poster}}" alt="Poster for {{title}}">
+            <h3>{{title}}</h3>
+            <p>Release: {{release}}</p>
+            <button class="detailsButton" data-id="{{id}}" type="button">Details</button> 
+        </div>
+        {{/movies}}
+    </script> 
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mustache.js/2.3.0/mustache.min.js"></script>
