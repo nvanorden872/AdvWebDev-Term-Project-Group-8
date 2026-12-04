@@ -52,20 +52,19 @@ $(document).ready(function () {
         });
     }
 
-    // load popular movies
+    // replaced to clean up
     function loadPopular() {
-        if (!TOKEN) {
-            $("#popular").html("<p>Save a valid TMDB read access token to load movies.</p>");
-            return;
-        }
+
+        $("#popular").html("<p>Loading popular movies...</p>");
 
         api("/movie/popular").done(function (data) {
+
             displayMovies(data.results, "#popular");
-        }).fail(function (xhr) {
-            let message = xhr.status === 401
-                ? "TMDB rejected the access token. Save a valid read access token."
-                : "Unable to load popular movies.";
-            $("#popular").html("<p>" + message + "</p>");
+
+        }).fail(function () {
+
+            $("#popular").html("<p>Unable to load popular movies. Please try again.</p>");
+
         });
     }
 
@@ -78,7 +77,6 @@ $(document).ready(function () {
 
         page = p;
 
-        $("#searchresults").show();
         $("#searchStatus").text("Loading results...");
         $("#results").empty();
 
@@ -119,6 +117,7 @@ $(document).ready(function () {
         query = $("#searchInput").val().trim();
 
         if (query !== "") {
+            showView("#searchresults", $("#res"));
             searchMovies(1);
         } else {
             $("#searchStatus").text("Enter a movie title.");
@@ -139,21 +138,8 @@ $(document).ready(function () {
         }
     });
 
-    $("#saveToken").on("click", function () {
-        TOKEN = $("#tmdbToken").val().trim();
-
-        if (!TOKEN) {
-            $("#status").text("Enter a TMDB read access token.");
-            return;
-        }
-
-        localStorage.setItem("tmdbReadAccessToken", TOKEN);
-        $("#status").text("TMDB token saved.");
-        loadPopular();
-    });
-
     // load movie details
-    $("#popular, #toprated, #results").on("click", ".detailsButton", function () {
+    $("#popular, #toprated, #results, #watch").on("click", ".detailsButton", function () {
         let id = $(this).data("id");
 
         $("#pagination").show(); //hidden pagination before search, show after click so page doesn't  break
@@ -168,9 +154,10 @@ $(document).ready(function () {
 
             $("#detail").html(`
                 <button id="addWatchlistBtn" data-id="${movie.id}" type="button">Add to Watchlist</button>
-                <img class="detail-poster"
-                     src="${movie.poster_path ? IMAGE + movie.poster_path : ""}"
-                     alt="Poster for ${movie.title}">
+                ${movie.poster_path
+                    ? `<img class="detail-poster" src="${IMAGE + movie.poster_path}" alt="Poster for ${movie.title}">`
+                    : `<div class="no-poster detail-poster">No Poster</div>`
+                }
 
                 <h3>${movie.title}</h3>
 
@@ -198,31 +185,52 @@ $(document).ready(function () {
         });
     });
 
-    var watchlist = [];
+    var watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
     var displayedMovies = [];
-
-    $(document).on("click", "#addWatchlistBtn", function () { //still need to add a click handler for watchlist, will use your style 
-        const movieId = $(this).data("id"); 
-        const selectedMovie = displayedMovies.find(function (movie) {
-            return movie.id == movieId; 
+    
+    $(document).on("click", "#addWatchlistBtn", function () {
+    const movieId = Number($(this).data("id"));
+//replaced to make local storage work with watchlist button. click handler added below to add movie to watchlist.
+    const selectedMovie = displayedMovies.find(function (movie) {
+            return movie.id === movieId;
+        }) || watchlist.find(function (movie) {
+            return movie.id === movieId;
         });
-        if (selectedMovie) { 
-            const alreadySaved = watchlist.find(function (movie) {
-                return movie.id === selectedMovie.id; 
-            }); 
-            if (!alreadySaved) { 
-                watchlist.push(selectedMovie); 
-            }
-        } 
-    }); 
 
-   // $("#backButton").on("click", function () { Removed to make layout neater, moving away from hidden details-
-      //  $("#details").hide();
-//    });
+        if (!selectedMovie) {
+            $("#status").text("Unable to find movie.");
+            return;
+        }
 
+        const alreadySaved = watchlist.some(function (movie) {
+            return movie.id === movieId;
+        });
+
+        if (alreadySaved) {
+            $("#status").text("Movie is already in your watchlist.");
+        } else {
+            watchlist.push(selectedMovie);
+            localStorage.setItem("watchlist", JSON.stringify(watchlist));
+            $("#status").text("Movie added to watchlist.");
+        }
+    });
+    // click handler to remove movie from watchlist
+    $(document).on("click", ".removeButton", function () {
+        const movieId = Number($(this).data("id"));
+
+        watchlist = watchlist.filter(function (movie) {
+            return movie.id !== movieId;
+        });
+
+        localStorage.setItem("watchlist", JSON.stringify(watchlist));
+
+        renderWatchlist();
+
+        $("#status").text("Movie removed from watchlist.");
+    });
     // Initial page load
-    $("#tmdbToken").val(TOKEN);
     loadPopular();
+    updateWatchlistCount();
 
     function renderWatchlist() { 
         var templateData = watchlist.map(function (movie) { 
@@ -236,27 +244,45 @@ $(document).ready(function () {
 
         var template = $("#watchlist-template").html(); 
         var html = Mustache.render(template, { movies: templateData });
-        $("#watch").html(html); 
+        $("#watch").html(html);
+        updateWatchlistCount();
+        $("#clearWatchlist").prop("hidden", watchlist.length === 0);
     } 
 
+    function updateWatchlistCount() {
+        $("#watchlistCount").text(watchlist.length);
+    }
+
+    $(document).on("click", "#clearWatchlist", function () {
+        watchlist = [];
+        localStorage.setItem("watchlist", JSON.stringify(watchlist));
+        renderWatchlist();
+        $("#status").text("Watchlist cleared.");
+    });
+
+    function setActiveView(button) {
+        $("#viewToggle button").removeClass("active").attr("aria-pressed", "false");
+        $(button).addClass("active").attr("aria-pressed", "true");
+    }
+
+    function showView(selector, button) {
+        $("#popularmovies, #searchresults, #watchlist").prop("hidden", true);
+        $(selector).prop("hidden", false);
+        setActiveView(button);
+    }
+
 //added to toggle between popular movies, watchlist, and search results
-    $("#res").on("click", function () { 
-        $("#popularmovies").hide(); 
-        $("#searchresults").show();
-        $("#watchlist").hide()
-    }); 
+    $("#res").on("click", function () {
+        showView("#searchresults", this);
+    });
 
-    $("#collection").on("click", function () { 
-        $("#popularmovies").show(); 
-        $("#searchresults").hide();
-        $("#watchlist").hide() 
-    }); 
+    $("#collection").on("click", function () {
+        showView("#popularmovies", this);
+    });
 
-    $("#wl").on("click", function () { 
-        $("#popularmovies").hide(); 
-        $("#searchresults").hide();
-        $("#watchlist").show();
+    $("#wl").on("click", function () {
+        showView("#watchlist", this);
         renderWatchlist(); // needed since .done(function(data)) structure used in m4 was not compatible here. troubleshooting done w/ gemini.
-    });     
+    });
     
 });
