@@ -8,6 +8,8 @@ $(document).ready(function () {
     let page = 1;
     let totalPages = 5;
     let query = "";
+    let genrePage = 1;
+    let genreTotalPages = 1;
 
 
     // api request function
@@ -23,6 +25,73 @@ $(document).ready(function () {
         });
     }
 
+    // Load available movie genres
+    function loadGenres() {
+
+        api("/genre/movie/list").done(function (data) {
+
+            $("#genreSelect").empty();
+            $("#genreSelect").append(
+                '<option value="">Select a Genre</option>'
+            );
+
+            data.genres.forEach(function (genre) {
+
+                $("#genreSelect").append(`
+                    <option value="${genre.id}">
+                        ${genre.name}
+                    </option>
+                `);
+
+            });
+
+        }).fail(function () {
+            $("#genreStatus").text("Unable to load genres.");
+        });
+    }
+    // Search movies by genre
+    function searchByGenre(p = 1) {
+
+        let genre = $("#genreSelect").val();
+
+        if (!genre) {
+            $("#genreStatus").text("Please select a genre.");
+            return;
+        }
+
+        genrePage = p;
+
+        $("#genreStatus").text("Loading movies...");
+        $("#genreResults").empty();
+
+        api("/discover/movie", {
+            with_genres: genre,
+            sort_by: "popularity.desc",
+            page: genrePage
+        }).done(function (data) {
+
+            displayMovies(data.results, "#genreResults");
+
+            genreTotalPages = Math.min(data.total_pages, 5);
+
+            $("#genreStatus").text(
+                data.results.length ? "" : "No movies found."
+            );
+
+            $("#genrePageNumber").text(
+                "Page " + genrePage + " of " + genreTotalPages
+            );
+
+            $("#genrePrev").prop("disabled", genrePage <= 1);
+            $("#genreNext").prop(
+                "disabled",
+                genrePage >= genreTotalPages
+            );
+
+        }).fail(function () {
+            $("#genreStatus").text("Genre search failed.");
+        });
+    }
     // display movie cards
     function displayMovies(movies, target) {
         displayedMovies = movies || []; //added for click handler
@@ -155,7 +224,7 @@ $(document).ready(function () {
     });
 
     // load movie details
-    $("#popular, #toprated, #results").on("click", ".detailsButton", function () {
+    $("#popular, #toprated, #results, #genreResults").on("click", ".detailsButton", function () {
         let id = $(this).data("id");
 
         $("#pagination").show(); //hidden pagination before search, show after click so page doesn't  break
@@ -245,9 +314,29 @@ $(document).ready(function () {
         $("#status").text("Movie removed from watchlist.");
     });
 
+    // Genre search button
+    $("#genreSearchButton").on("click", function () {
+        searchByGenre(1);
+    });
+
+    // Previous genre page
+    $("#genrePrev").on("click", function () {
+        if (genrePage > 1) {
+            searchByGenre(genrePage - 1);
+        }
+    });
+
+    // Next genre page
+    $("#genreNext").on("click", function () {
+        if (genrePage < genreTotalPages) {
+            searchByGenre(genrePage + 1);
+        }
+    });
+
     // Initial page load
     $("#tmdbToken").val(TOKEN);
     loadPopular();
+    loadGenres();
 
     function renderWatchlist() { 
         var templateData = watchlist.map(function (movie) { 
@@ -268,6 +357,7 @@ $(document).ready(function () {
     $("#res").on("click", function () { 
         $("#popularmovies").hide(); 
         $("#searchresults").show();
+        $("#genreSearch").prop("hidden", true);
         $("#watchlist").hide()
     }); 
 
@@ -275,13 +365,21 @@ $(document).ready(function () {
         $("#popularmovies").show(); 
         $("#searchresults").hide();
         $("#watchlist").hide() 
+        $("#genreSearch").prop("hidden", true);
     }); 
 
     $("#wl").on("click", function () { 
         $("#popularmovies").hide(); 
         $("#searchresults").hide();
         $("#watchlist").show();
-        renderWatchlist(); // needed since .done(function(data)) structure used in m4 was not compatible here. troubleshooting done w/ gemini.
+        $("#genreSearch").prop("hidden", true);
+        renderWatchlist(); // needed since .done(function(data)) structure used in m4 was not compatible here. troubleshooting done w/ gemini. 
     });     
-    
+
+    $("#genreNav").on("click", function () {
+        $("#popularmovies").hide();
+        $("#searchresults").hide();
+        $("#genreSearch").prop("hidden", false);
+        $("#watchlist").hide();
+    });
 });

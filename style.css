@@ -77,6 +77,20 @@ img {
   gap: 10px;
 }
 
+#genreResults {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+#genreResults {
+  grid-column: 1/ 3;
+}
+
+#genreSearch {
+  grid-column: 1 / 3;
+}
+
 .no-poster { /* to be added to no cover error handling */
   background: white;
   border: 1px solid grey;

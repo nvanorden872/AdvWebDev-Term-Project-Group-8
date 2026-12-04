@@ -32,15 +32,36 @@
                 <button id="res" type="button">Search Results</button>
                 <button id="collection" type="button">Popular Movies</button>
                 <button id="wl" type="button">Watchlist</button>
+                <button id="genreNav" type="button">Genre Search</button>
             </div>
         </section>
     </header>
+
+    <section id="genreSearch" hidden>
+        <h2>Search Movies by Genre</h2>
+
+        <select id="genreSelect">
+            <option value="">Select a Genre</option>
+        </select>
+
+        <button id="genreSearchButton" type="button">Search Genre</button>
+
+        <p id="genreStatus"></p>
+
+        <div id="genreResults"></div>
+
+        <div id="genrePagination">
+            <button id="genrePrev" disabled type="button">Previous</button>
+            <span id="genrePageNumber">Page 1</span>
+            <button id="genreNext" disabled type="button">Next</button>
+        </div>
+    </section>
 
     <!-- Search Results -->
     <section id="searchresults">
         <h2>Search Results</h2>
 
-        <div id="pagination"> 
+        <div id="pagination">
             <span>Page:</span> <!--NEED TO MAKE THIS DEACTIVATED BEFORE SEARCH, DONT FORGET AD-->
             <span id="pageNumber"></span>
             <button id="prevPage" type="button" disabled>Previous</button>
