@@ -9,7 +9,8 @@ $(document).ready(function () {
     let totalPages = 5;
     let query = "";
 
-    // API request function
+
+    // api request function
     function api(endpoint, data = {}) {
         return $.ajax({
             url: API + endpoint,
@@ -22,8 +23,9 @@ $(document).ready(function () {
         });
     }
 
-    // Display movie cards
+    // display movie cards
     function displayMovies(movies, target) {
+        displayedMovies = movies || []; //added for click handler
         $(target).empty();
 
         movies.forEach(function (movie) {
@@ -50,7 +52,7 @@ $(document).ready(function () {
         });
     }
 
-    // Load popular movies
+    // load popular movies
     function loadPopular() {
         if (!TOKEN) {
             $("#popular").html("<p>Save a valid TMDB read access token to load movies.</p>");
@@ -67,7 +69,7 @@ $(document).ready(function () {
         });
     }
 
-    // Search movies
+    // search movies
     function searchMovies(p = 1) {
         if (!TOKEN) {
             $("#searchStatus").text("Save a valid TMDB read access token first.");
@@ -90,7 +92,7 @@ $(document).ready(function () {
 
             totalPages = Math.min(Math.ceil(data.total_results / 10), 5);
 
-            // Select 10 movies per page
+            // select 10 movies p page
             let start = page % 2 === 1 ? 0 : 10;
             let pageMovies = data.results.slice(start, start + 10);
 
@@ -110,7 +112,7 @@ $(document).ready(function () {
         });
     }
 
-    // Search form
+    // search form
     $("#search").on("submit", function (e) {
         e.preventDefault();
 
@@ -123,14 +125,14 @@ $(document).ready(function () {
         }
     });
 
-    // Previous page
+    // prev page
     $("#prevPage").on("click", function () {
         if (page > 1) {
             searchMovies(page - 1);
         }
     });
 
-    // Next page
+    // next page
     $("#nextPage").on("click", function () {
         if (page < totalPages) {
             searchMovies(page + 1);
@@ -150,7 +152,7 @@ $(document).ready(function () {
         loadPopular();
     });
 
-    // Load movie details
+    // load movie details
     $("#popular, #toprated, #results").on("click", ".detailsButton", function () {
         let id = $(this).data("id");
 
@@ -165,6 +167,7 @@ $(document).ready(function () {
             let cast = movie.credits.cast.slice(0, 10);
 
             $("#detail").html(`
+                <button id="addWatchlistBtn" data-id="${movie.id}" type="button">Add to Watchlist</button>
                 <img class="detail-poster"
                      src="${movie.poster_path ? IMAGE + movie.poster_path : ""}"
                      alt="Poster for ${movie.title}">
@@ -195,6 +198,24 @@ $(document).ready(function () {
         });
     });
 
+    var watchlist = [];
+    var displayedMovies = [];
+
+    $(document).on("click", "#addWatchlistBtn", function () { //still need to add a click handler for watchlist, will use your style 
+        const movieId = $(this).data("id"); 
+        const selectedMovie = displayedMovies.find(function (movie) {
+            return movie.id == movieId; 
+        });
+        if (selectedMovie) { 
+            const alreadySaved = watchlist.find(function (movie) {
+                return movie.id === selectedMovie.id; 
+            }); 
+            if (!alreadySaved) { 
+                watchlist.push(selectedMovie); 
+            }
+        } 
+    }); 
+
    // $("#backButton").on("click", function () { Removed to make layout neater, moving away from hidden details-
       //  $("#details").hide();
 //    });
@@ -202,6 +223,21 @@ $(document).ready(function () {
     // Initial page load
     $("#tmdbToken").val(TOKEN);
     loadPopular();
+
+    function renderWatchlist() { 
+        var templateData = watchlist.map(function (movie) { 
+            return {
+                id: movie.id, 
+                title: movie.title || "Title unavailable",
+                poster: movie.poster_path ? IMAGE + movie.poster_path : "",
+                release: movie.release_date || "N/A" 
+            }; 
+        });
+
+        var template = $("#watchlist-template").html(); 
+        var html = Mustache.render(template, { movies: templateData });
+        $("#watch").html(html); 
+    } 
 
 //added to toggle between popular movies, watchlist, and search results
     $("#res").on("click", function () { 
@@ -219,7 +255,8 @@ $(document).ready(function () {
     $("#wl").on("click", function () { 
         $("#popularmovies").hide(); 
         $("#searchresults").hide();
-        $("#watchlist").show() 
+        $("#watchlist").show();
+        renderWatchlist(); // needed since .done(function(data)) structure used in m4 was not compatible here. troubleshooting done w/ gemini.
     });     
     
 });
