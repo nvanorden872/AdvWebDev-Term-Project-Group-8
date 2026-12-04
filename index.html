@@ -15,7 +15,7 @@
     <header id="static">
         <h1 id="contrast">TMDB Movie Search</h1>
 
-        <p id="contrast">
+        <p class="contrast">
             Search for your favorite movies, see what's trending, and add films to your watchlist.
         </p>
 
@@ -28,7 +28,7 @@
             </form>
             <p id="searchStatus" role="status" aria-live="polite"></p>
 
-            <div id="viewToggle"> 
+            <div id="viewToggle">
                 <button id="res" type="button">Search Results</button>
                 <button id="collection" type="button">Popular Movies</button>
                 <button id="wl" type="button">Watchlist</button>
@@ -40,7 +40,7 @@
     <section id="searchresults">
         <h2>Search Results</h2>
 
-        <div id="pagination"> 
+        <div id="pagination">
             <span>Page:</span> <!--NEED TO MAKE THIS DEACTIVATED BEFORE SEARCH, DONT FORGET AD-->
             <span id="pageNumber"></span>
             <button id="prevPage" type="button">Previous</button>
@@ -81,9 +81,10 @@
             <h3>{{title}}</h3>
             <p>Release: {{release}}</p>
             <button class="detailsButton" data-id="{{id}}" type="button">Details</button> 
+            <button class="removeButton" data-id="{{id}}" type="button">Remove</button> <!-- Added a remove button for watchlist functionality -->
         </div>
         {{/movies}}
-    </script> 
+    </script>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mustache.js/2.3.0/mustache.min.js"></script>

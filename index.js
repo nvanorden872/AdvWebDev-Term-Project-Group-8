@@ -198,14 +198,17 @@ $(document).ready(function () {
         });
     });
 
-    var watchlist = [];
+    //watchlist functionality using localStorage to save movies to watchlist and display them on the watchlist page
+    var watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
     var displayedMovies = [];
 
-    $(document).on("click", "#addWatchlistBtn", function () { //still need to add a click handler for watchlist, will use your style 
-        const movieId = $(this).data("id"); 
+    $(document).on("click", "#addWatchlistBtn", function () { 
+        const movieId = Number($(this).data("id"));
+
         const selectedMovie = displayedMovies.find(function (movie) {
             return movie.id == movieId; 
         });
+        
         if (selectedMovie) { 
             const alreadySaved = watchlist.find(function (movie) {
                 return movie.id === selectedMovie.id; 
@@ -213,12 +216,32 @@ $(document).ready(function () {
             if (!alreadySaved) { 
                 watchlist.push(selectedMovie); 
             }
+
+        // Save the updated watchlist to localStorage
+        if (!alreadySaved) {
+            $("#status").text("Movie is already in your watchlist.");
+        } else {
+                watchlist.push(selectedMovie);
+                localStorage.setItem("watchlist", JSON.stringify(watchlist));
+                $("#status").text("Movie added to watchlist.");
+            }
         } 
     }); 
 
-   // $("#backButton").on("click", function () { Removed to make layout neater, moving away from hidden details-
-      //  $("#details").hide();
-//    });
+    // Remove movie from watchlist click handler
+    $(document).on("click", ".removeButton", function () {
+        const movieId = Number($(this).data("id"));
+
+        watchlist = watchlist.filter(function (movie) {
+            return movie.id !== movieId;
+        });
+
+        localStorage.setItem("watchlist", JSON.stringify(watchlist));
+
+        renderWatchlist();
+
+        $("#status").text("Movie removed from watchlist.");
+    });
 
     // Initial page load
     $("#tmdbToken").val(TOKEN);

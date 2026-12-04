@@ -19,9 +19,15 @@ section {
   padding: 12px;
 }
 
-img {
-  max-width: 50%;
-  height: auto;
+.movie-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.detail-poster {
+    width: 200px;
+    max-width: 100%;
 }
 
 #grid {
@@ -88,3 +94,52 @@ img {
   grid-template-columns: 1fr 1fr 1fr;
   gap: 12px;
 } 
+
+@media (max-width: 900px) {
+
+    #grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #static {
+        grid-column: 1 / 3;
+    }
+
+    #searchresults,
+    #popularmovies,
+    #watchlist,
+    #details {
+        grid-column: 1 / 3;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    #grid {
+        grid-template-columns: 1fr;
+    }
+
+    #static,
+    #searchresults,
+    #popularmovies,
+    #watchlist,
+    #details {
+        grid-column: 1;
+    }
+
+    #results,
+    #popular,
+    #watch {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #pagination {
+        flex-wrap: wrap;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+}
