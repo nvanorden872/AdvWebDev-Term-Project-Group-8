@@ -375,7 +375,7 @@ $(document).ready(function () {
         $("#genreSearch").prop("hidden", true);
         renderWatchlist(); // needed since .done(function(data)) structure used in m4 was not compatible here. troubleshooting done w/ gemini. 
     });     
-
+    //toggles for genre search
     $("#genreNav").on("click", function () {
         $("#popularmovies").hide();
         $("#searchresults").hide();
