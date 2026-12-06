@@ -330,7 +330,7 @@ $(document).ready(function () {
     $("#res").on("click", function () { 
         $("#popularmovies").hide(); 
         $("#searchresults").show();
-        $("#genreSearch").hide();
+        $("#genreSearch").prop("hidden", true);
         $("#watchlist").hide()
     }); 
 
@@ -338,14 +338,14 @@ $(document).ready(function () {
         $("#popularmovies").show(); 
         $("#searchresults").hide();
         $("#watchlist").hide() 
-        $("#genreSearch").hide();
+        $("#genreSearch").prop("hidden", true);
     }); 
 
     $("#wl").on("click", function () { 
         $("#popularmovies").hide(); 
         $("#searchresults").hide();
         $("#watchlist").show();
-        $("#genreSearch").hide();
+        $("#genreSearch").prop("hidden", true);
         renderWatchlist(); // needed since .done(function(data)) structure used in m4 was not compatible here. troubleshooting done w/ gemini. 
     });     
     //toggles for genre search
