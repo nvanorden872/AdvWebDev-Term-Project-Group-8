@@ -97,17 +97,12 @@ $(document).ready(function () {
         displayedMovies = movies || []; //added for click handler
         $(target).empty();
 
-        movies.forEach(function (movie) {
-            let poster = movie.poster_path
-                ? IMAGE + movie.poster_path
-                : "";
-
-            $(target).append(`
-                <div class="movie-card">
-                    ${poster
-                        ? `<img src="${poster}" alt="Poster for ${movie.title}">`
-                        : `<div class="no-poster">No Poster</div>`
-                    }
+        movies.forEach(function (movie) { //used same method of obtaining poster images here as the details view uses for simplicity. 
+            $(target).append(
+                `<div class="movie-card">
+                    <img
+                     src="${movie.poster_path ? IMAGE + movie.poster_path : ""}"
+                     alt="Poster for ${movie.title}">
 
                     <h3>${movie.title}</h3>
                     <p>Release: ${movie.release_date || "N/A"}</p>
@@ -116,8 +111,7 @@ $(document).ready(function () {
                     <button class="detailsButton" data-id="${movie.id}">
                         Details
                     </button>
-                </div>
-            `);
+                </div>`);
         });
     }
 
