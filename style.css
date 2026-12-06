@@ -87,7 +87,6 @@ img {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 12px;
-  grid-column: 3 / 5;
 }
 
 #genreSearch {
