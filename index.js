@@ -100,9 +100,7 @@ $(document).ready(function () {
         movies.forEach(function (movie) { //used same method of obtaining poster images here as the details view uses for simplicity. 
             $(target).append(
                 `<div class="movie-card">
-                    <img
-                     src="${movie.poster_path ? IMAGE + movie.poster_path : ""}"
-                     alt="Poster for ${movie.title}">
+                    <img src="${movie.poster_path ? IMAGE + movie.poster_path : ""}" alt="Poster for ${movie.title}">
 
                     <h3>${movie.title}</h3>
                     <p>Release: ${movie.release_date || "N/A"}</p>
@@ -233,9 +231,7 @@ $(document).ready(function () {
 
             $("#detail").html(
                 `<button id="addWatchlistBtn" data-id="${movie.id}" type="button">Add to Watchlist</button>
-                <img class="detail-poster"
-                     src="${movie.poster_path ? IMAGE + movie.poster_path : ""}"
-                     alt="Poster for ${movie.title}">
+                <img class="detail-poster" src="${movie.poster_path ? IMAGE + movie.poster_path : ""}" alt="Poster for ${movie.title}">
 
                 <h3>${movie.title}</h3>
 
