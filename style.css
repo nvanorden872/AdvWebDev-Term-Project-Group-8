@@ -27,16 +27,12 @@ section {
   background: white;
   width: 100%;
   padding: 12px;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px black;
 }
 
 img {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 4px;
-  box-shadow: 0 1px 3px grey;
 }
 
 #grid {
@@ -47,7 +43,7 @@ img {
 
 /*simplified, use grid-column instead of relying on grid col start and end. lot less clunky source: https://css-tricks.com/complete-guide-css-grid-layout/*/
 #static {
-  grid-column: 1 / 5;
+  grid-column: 1 / 5; 
 }
 
 #searchresults {
@@ -73,8 +69,6 @@ img {
 
 #details {
   grid-column: 3 / 5;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px black;
 }
 
 #detail {
@@ -85,14 +79,16 @@ img {
 
 #genreResults {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 12px;
-  grid-column: 1 / 3;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+#genreResults {
+  grid-column: 1/ 3;
 }
 
 #genreSearch {
   grid-column: 1 / 3;
-  display: none;
 }
 
 .no-poster { /* to be added to no cover error handling */
@@ -105,8 +101,7 @@ img {
   max-width: 50%;
   height: 30%;
   padding: 16px;
-  border-radius: 6px;
-  box-shadow: 0 1px 3px black;
+    
 }
 
 #watchlist {
@@ -118,7 +113,8 @@ img {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 12px;
-}
+} 
+
 
 @media (max-width: 768px) {
 
@@ -157,13 +153,6 @@ img {
   }
 
   #watch {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    grid-column: auto;
-  }
-
-  #genreResults { /*added genre to mobile */
     display: flex;
     flex-direction: column;
     gap: 12px;
