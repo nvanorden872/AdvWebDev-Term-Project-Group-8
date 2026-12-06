@@ -231,8 +231,8 @@ $(document).ready(function () {
 
             let cast = movie.credits.cast.slice(0, 10);
 
-            $("#detail").html(`
-                <button id="addWatchlistBtn" data-id="${movie.id}" type="button">Add to Watchlist</button>
+            $("#detail").html(
+                `<button id="addWatchlistBtn" data-id="${movie.id}" type="button">Add to Watchlist</button>
                 <img class="detail-poster"
                      src="${movie.poster_path ? IMAGE + movie.poster_path : ""}"
                      alt="Poster for ${movie.title}">
@@ -251,8 +251,8 @@ $(document).ready(function () {
                     ${cast.map(actor =>
                         `<li>${actor.name} as ${actor.character}</li>`
                     ).join("")}
-                </ul>
-            `);
+                </ul>`
+            );
 
             $("#details")[0].scrollIntoView({
                 behavior: "smooth"
