@@ -224,7 +224,7 @@ $(document).ready(function () {
     });
 
     // load movie details
-    $("#popular, #results, #watch").on("click", ".detailsButton", function () { //had to add watch here so details populate   
+    $("#popular, #results, #watch, #genreResults").on("click", ".detailsButton", function () { //had to add watch here so details populate   
         let id = $(this).data("id");
 
         $("#pagination").show(); //hidden pagination before search, show after click so page doesn't  break
