@@ -37,11 +37,11 @@ $(document).ready(function () {
 
             data.genres.forEach(function (genre) {
 
-                $("#genreSelect").append(`
-                    <option value="${genre.id}">
+                $("#genreSelect").append(
+                    `<option value="${genre.id}">
                         ${genre.name}
-                    </option>
-                `);
+                    </option>`
+                );
 
             });
 
