@@ -261,7 +261,7 @@ $(document).ready(function () {
     
     var watchlist = []; //code walkthrough
 
-    $(document).on("click", "#addWatchlistBtn", function () { //still need to add a click handler for watchlist, will use your style 
+    $(document).on("click", "#addWatchlistBtn", function () { //referenced from m4 work (AD)
         const movieId = $(this).data("id"); 
         const selectedMovie = displayedMovies.find(function (movie) {
             return movie.id == movieId; 
@@ -300,8 +300,8 @@ $(document).ready(function () {
     loadPopular();
     loadGenres();
 
-    function renderWatchlist() { //code walkthrough
-        var templateData = watchlist.map(function (movie) { 
+    function renderWatchlist() { //code walkthrough 
+        var templateData = watchlist.map(function (movie) {  //referenced from m4 work (AD)
             return {
                 id: movie.id, 
                 title: movie.title || "Title unavailable",
@@ -316,7 +316,7 @@ $(document).ready(function () {
     } 
 
 //added to toggle between popular movies, watchlist, and search results
-    $("#res").on("click", function () { 
+    $("#res").on("click", function () {  //referenced from m4 work (AD)
         $("#popularmovies").hide(); 
         $("#searchresults").show();
         $("#genreSearch").prop("hidden", true);
