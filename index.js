@@ -37,11 +37,11 @@ $(document).ready(function () {
 
             data.genres.forEach(function (genre) {
 
-                $("#genreSelect").append(
-                    `<option value="${genre.id}">
+                $("#genreSelect").append(`
+                    <option value="${genre.id}">
                         ${genre.name}
-                    </option>`
-                );
+                    </option>
+                `);
 
             });
 
@@ -314,7 +314,7 @@ $(document).ready(function () {
         var html = Mustache.render(template, { movies: templateData });
         $("#watch").html(html); 
     } 
-    
+
 //added to toggle between popular movies, watchlist, and search results
     $("#res").on("click", function () {  //referenced from m4 work (AD)
         $("#popularmovies").hide(); 
@@ -344,6 +344,4 @@ $(document).ready(function () {
         $("#genreSearch").show();;
         $("#watchlist").hide();
     });
-});
-
 });
