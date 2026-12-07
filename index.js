@@ -314,12 +314,12 @@ $(document).ready(function () {
         var html = Mustache.render(template, { movies: templateData });
         $("#watch").html(html); 
     } 
-
+    
 //added to toggle between popular movies, watchlist, and search results
     $("#res").on("click", function () {  //referenced from m4 work (AD)
         $("#popularmovies").hide(); 
         $("#searchresults").show();
-        $("#genreSearch").prop("hidden", true);
+        $("#genreSearch").hide();
         $("#watchlist").hide()
     }); 
 
@@ -327,21 +327,23 @@ $(document).ready(function () {
         $("#popularmovies").show(); 
         $("#searchresults").hide();
         $("#watchlist").hide() 
-        $("#genreSearch").prop("hidden", true);
+        $("#genreSearch").hide();
     }); 
 
     $("#wl").on("click", function () { 
         $("#popularmovies").hide(); 
         $("#searchresults").hide();
         $("#watchlist").show();
-        $("#genreSearch").prop("hidden", true);
+        $("#genreSearch").hide();
         renderWatchlist(); // needed since .done(function(data)) structure used in m4 was not compatible here. troubleshooting done w/ gemini. 
     });     
     //toggles for genre search
     $("#genreNav").on("click", function () {
         $("#popularmovies").hide();
         $("#searchresults").hide();
-        $("#genreSearch").prop("hidden", false);
+        $("#genreSearch").show();;
         $("#watchlist").hide();
     });
+});
+
 });
