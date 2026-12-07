@@ -259,7 +259,7 @@ $(document).ready(function () {
         });
     });
     
-    var watchlist = [];
+    var watchlist = []; //code walkthrough
     var displayedMovies = [];
 
     $(document).on("click", "#addWatchlistBtn", function () { //still need to add a click handler for watchlist, will use your style 
@@ -301,7 +301,7 @@ $(document).ready(function () {
     loadPopular();
     loadGenres();
 
-    function renderWatchlist() { 
+    function renderWatchlist() { //code walkthrough
         var templateData = watchlist.map(function (movie) { 
             return {
                 id: movie.id, 
