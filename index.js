@@ -260,7 +260,6 @@ $(document).ready(function () {
     });
     
     var watchlist = []; //code walkthrough
-    var displayedMovies = [];
 
     $(document).on("click", "#addWatchlistBtn", function () { //still need to add a click handler for watchlist, will use your style 
         const movieId = $(this).data("id"); 
